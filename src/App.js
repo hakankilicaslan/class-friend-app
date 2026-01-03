@@ -1,6 +1,14 @@
 import './styles.css'
 import { useState } from 'react'
 
+/* 
+Challenge: 
+Flashcard'ın ileri geri çevrilmesi gerekiyor. Göreviniz bunu aşağıdaki gibi ayarlamaktır: 
+1. Kullanıcı Flashcard'a tıkladığında, 32. satırda className'i "flash-card" olan div'e "flipped" CSS class'ı eklenmelidir. 
+2. Kullanıcı Flashcard'a tekrar tıklarsa, "flipped" class'ı div'den kaldırılmalıdır. 
+3. Aynı kalıp sonraki tıklamalar için de tekrarlanmalıdır, böylece kullanıcı kartı istediği kadar ileri geri çevirmeye devam edebilir. 
+*/
+
 export default function app() {
   const [flashCard, setFlashCard] = useState({
     question: 'React nedir?',
@@ -8,17 +16,7 @@ export default function app() {
     answer: 'JavaScript kütüphanesi.',
     explanation: `Birinin framework diyebilme cüretini gösterdiğini duyarsanız, onu mümkün olduğunca bilgili bir şekilde düzeltmeniz, tercihen yanıtınıza " aslında..." diye başlamanız önemlidir.`,
   })
-
-  /* Challenge: 
-
-    Flashcard'ın ileri geri çevrilmesi gerekiyor. Göreviniz bunu aşağıdaki gibi ayarlamaktır: 
-    
-        1. Kullanıcı Flashcard'a tıkladığında, 32. satırda className'i "flash-card" olan div'e "flipped" CSS class'ı eklenmelidir. 
-           
-        2. Kullanıcı Flashcard'a tekrar tıklarsa, "flipped" class'ı div'den kaldırılmalıdır. 
-           
-        3. Aynı kalıp sonraki tıklamalar için de tekrarlanmalıdır, böylece kullanıcı kartı istediği kadar ileri geri çevirmeye devam edebilir. 
-*/
+  const [isFlipped, setIsflipped] = useState(false)
 
   return (
     <div>
@@ -26,12 +24,7 @@ export default function app() {
         <img src='./images/react.svg' />
         <h1> React Çalışma Arkadaşı </h1>
       </header>
-
-      {/*-------Aşağıdaki div'i düzenleyin------------*/}
-
-      <div className='flash-card'>
-        {/*-------Yukarıdaki div'i düzenleyin------------*/}
-
+      <div onClick={() => setIsflipped(!isFlipped)} className={`flash-card ${isFlipped ? 'flipped' : ''}`}>
         <div className='flash-card-inner'>
           <div className='flash-card-front'>
             <p className='question'>{flashCard.question}</p>
